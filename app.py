@@ -13,10 +13,10 @@ IMAGE_API = "https://image.pollinations.ai/prompt"
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 
 AVAILABLE_MODELS = [
-    ("nousresearch/hermes-3-llama-3.1-405b", "Hermes 3 405B (uncensored)"),
-    ("sao10k/l3.1-euryale-70b", "Euryale 70B (roleplay uncensored)"),
-    ("meta-llama/llama-3.3-70b-instruct:free", "Llama 3.3 70B (free)"),
-    ("nousresearch/hermes-3-llama-3.1-70b", "Hermes 3 70B"),
+    ("nousresearch/hermes-4-405b", "Hermes 4 405B (uncensored, flagship)"),
+    ("anthracite-org/magnum-v4-72b", "Magnum v4 72B (roleplay uncensored)"),
+    ("thedrummer/unslopnemo-12b", "UnslopNemo 12B (fast RP)"),
+    ("gryphe/mythomax-l2-13b", "MythoMax 13B (classic RP)"),
     ("mistralai/mistral-nemo", "Mistral Nemo"),
 ]
 
@@ -104,7 +104,7 @@ def db():
     return conn
 
 # -------- NARRATOR --------
-def call_narrator_stream(messages, model="nousresearch/hermes-3-llama-3.1-405b"):
+def call_narrator_stream(messages, model="nousresearch/hermes-4-405b"):
     if not OPENROUTER_API_KEY:
         yield "[narrator error: OPENROUTER_API_KEY not set in Render env vars]"
         return
@@ -209,7 +209,7 @@ def start():
     setting = (data.get("setting") or "").strip()[:3000]
     if not setting:
         return jsonify({"error": "setting required"}), 400
-    model = data.get("model", "nousresearch/hermes-3-llama-3.1-405b")
+    model = data.get("model", "nousresearch/hermes-4-405b")
     characters = data.get("characters", [])
     if not isinstance(characters, list):
         characters = []
@@ -263,7 +263,7 @@ def turn():
     conn.close()
     if not adv:
         return "not found", 404
-    model = adv["model"] or "nousresearch/hermes-3-llama-3.1-405b"
+    model = adv["model"] or "nousresearch/hermes-4-405b"
 
     def gen():
         history = load_messages(aid)
