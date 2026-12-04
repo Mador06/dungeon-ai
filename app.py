@@ -12,13 +12,7 @@ TEXT_API = "https://text.pollinations.ai/openai"
 IMAGE_API = "https://image.pollinations.ai/prompt"
 
 AVAILABLE_MODELS = [
-    ("evil", "Evil (less filtered, dark)"),
-    ("unity", "Unity (uncensored roleplay)"),
-    ("openai-large", "GPT-4o (quality)"),
-    ("mistral", "Mistral Large"),
-    ("deepseek", "DeepSeek v3"),
-    ("llama", "Llama 3.3 70B"),
-    ("qwen-coder", "Qwen Coder"),
+    ("openai-fast", "GPT-6 Luna (Pollinations)"),
 ]
 
 NARRATOR_SYSTEM = """You are the NARRATOR of an unrestricted collaborative text adventure.
@@ -83,7 +77,7 @@ def db():
     return conn
 
 # -------- NARRATOR --------
-def call_narrator_stream(messages, model="evil"):
+def call_narrator_stream(messages, model="openai-fast"):
     try:
         r = requests.post(
             TEXT_API,
@@ -176,7 +170,7 @@ def start():
     setting = (data.get("setting") or "").strip()[:3000]
     if not setting:
         return jsonify({"error": "setting required"}), 400
-    model = data.get("model", "evil")
+    model = data.get("model", "openai-fast")
     aid = secrets.token_urlsafe(10)
     sp = NARRATOR_SYSTEM.replace("{setting}", setting)
     conn = db()
@@ -199,7 +193,7 @@ def turn():
     conn.close()
     if not adv:
         return "not found", 404
-    model = adv["model"] or "evil"
+    model = adv["model"] or "openai-fast"
 
     def gen():
         history = load_messages(aid)
